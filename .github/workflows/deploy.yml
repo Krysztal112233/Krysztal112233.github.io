@@ -9,25 +9,26 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
             - name: Checkout source
-              uses: actions/checkout@v3
-            - name: Setup nodejs
-              uses: actions/setup-node@v6
+              uses: actions/checkout@v6
+            - name: Install Nix
+              uses: DeterminateSystems/nix-installer-action@v23
+            - name: Cache Nix store
+              uses: DeterminateSystems/magic-nix-cache-action@v15
               with:
-                  node-version: 24
-            - name: Setup pnpm
-              uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+                  use-flakehub: false
+                  use-gha-cache: true
             - name: Build static files
               id: build
-              run: pnpm i && pnpm build
+              run: nix build -L .#default
             - name: Upload static files as artifact
               id: deployment
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: dist/
+                  path: result/
 
     deploy:
         permissions:
