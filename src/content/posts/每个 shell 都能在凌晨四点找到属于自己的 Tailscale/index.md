@@ -16,7 +16,9 @@ tags:
 
 理解起来很简单，令我们想要得到的的环境为 $E$，JDK21 为 $e_0$，NodeJS 为 $e_1$，则我们想要的环境则为如下：
 
-$$E = e_0 \circ e_1$$
+```math
+E = e_0 \circ e_1
+```
 
 每个环境都是一个 overlay 函数 $e_i : \mathrm{Pkgs} \to \mathrm{Pkgs}$，叠加便是函数复合。并且互相正交时复合可交换（$e_i \circ e_j = e_j \circ e_i$）。
 
