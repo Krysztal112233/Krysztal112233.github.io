@@ -40,8 +40,26 @@ code {
     @apply my-4 rounded-r-xl border-l-4 p-2 pl-4 shadow;
 }
 
-.admonition-title {
-    @apply mb-2 font-semibold;
+.admonition > .admonition-title {
+    @apply m-0 text-base leading-6 font-semibold;
+}
+
+/* typography 会给内容元素添加较大的上下边距；提示块内统一字号和行高，
+   使用紧凑间距，并清除首尾元素的额外留白。 */
+.admonition > :is(p, ul, ol) {
+    @apply my-3 text-base leading-6;
+}
+
+.admonition > .admonition-title + :is(p, ul, ol) {
+    @apply mt-2;
+}
+
+.admonition > :first-child {
+    margin-top: 0;
+}
+
+.admonition > :last-child {
+    margin-bottom: 0;
 }
 
 /* medium-zoom 本身不设置层级；必须高于照片堆和固定导航，
